@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FixRight Appliance Repair | Fast & Reliable Service</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E8272A;
+    --dark: #111111;
+    --offwhite: #F5F2EE;
+    --gray: #888;
+    --border: #DEDBD6;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--offwhite);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 40px;
+    background: var(--offwhite);
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    color: var(--dark);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--red); }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--red); }
+
+  .nav-cta {
+    background: var(--red);
+    color: #fff !important;
+    padding: 10px 22px;
+    border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: #c01f22 !important; color: #fff !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 70px;
+  }
+
+  .hero-left {
+    padding: 80px 40px 80px 60px;
+    display: flex; flex-direction: column; justify-content: center;
+    border-right: 1.5px solid var(--border);
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 28px;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 30px; height: 2px;
+    background: var(--red);
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 7vw, 110px);
+    line-height: 0.92;
+    letter-spacing: 1px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--red);
+    display: block;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #444;
+    max-width: 420px;
+    margin-bottom: 40px;
+  }
+
+  .hero-actions {
+    display: flex; gap: 16px; align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--dark);
+    color: #fff;
+    padding: 16px 36px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: #333; transform: translateY(-1px); }
+
+  .btn-outline {
+    border: 1.5px solid var(--dark);
+    color: var(--dark);
+    padding: 15px 28px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover { background: var(--dark); color: #fff; }
+
+  .hero-right {
+    background: var(--dark);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: 'FIX';
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 320px;
+    color: rgba(255,255,255,0.04);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: auto;
+    position: relative; z-index: 1;
+  }
+
+  .stat-box {
+    background: rgba(255,255,255,0.06);
+    padding: 28px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--red);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 6px;
+  }
+
+  .hero-phone {
+    position: absolute;
+    top: 40px; right: 60px;
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+
+  .hero-phone a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: 600;
+    display: block;
+    margin-top: 4px;
+    letter-spacing: 1px;
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--red);
+    color: #fff;
+    padding: 12px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 20s linear infinite;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .ticker-sep { margin: 0 28px; opacity: 0.5; }
+
+  /* SERVICES */
+  .services {
+    padding: 100px 60px;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .section-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 60px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 5vw, 72px);
+    line-height: 0.95;
+    letter-spacing: 0.5px;
+  }
+
+  .section-count {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px;
+    color: var(--border);
+    line-height: 1;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1.5px solid var(--border);
+  }
+
+  .service-card {
+    padding: 40px 32px;
+    border-right: 1.5px solid var(--border);
+    position: relative;
+    transition: background 0.25s;
+    cursor: default;
+  }
+
+  .service-card:last-child { border-right: none; }
+
+  .service-card:hover { background: var(--dark); }
+
+  .service-card:hover .service-icon,
+  .service-card:hover .service-name,
+  .service-card:hover .service-desc,
+  .service-card:hover .service-price { color: #fff; }
+
+  .service-card:hover .service-num { color: rgba(255,255,255,0.1); }
+
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 20px;
+    transition: color 0.25s;
+  }
+
+  .service-icon {
+    font-size: 36px;
+    margin-bottom: 20px;
+    display: block;
+    transition: color 0.25s;
+  }
+
+  .service-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    transition: color 0.25s;
+  }
+
+  .service-desc {
+    font-size: 13px;
+    line-height: 1.65;
+    color: #666;
+    transition: color 0.25s;
+    margin-bottom: 20px;
+  }
+
+  .service-price {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    transition: color 0.25s;
+  }
+
+  .service-card:hover .service-price { color: var(--red) !important; }
+
+  /* WHY US */
+  .why {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .why-left {
+    padding: 80px 60px;
+    border-right: 1.5px solid var(--border);
+  }
+
+  .why-right {
+    padding: 80px 60px;
+    background: var(--dark);
+    color: #fff;
+  }
+
+  .why-list {
+    list-style: none;
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .why-item {
+    display: flex; align-items: flex-start; gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .why-item:last-child { border-bottom: none; }
+
+  .why-icon-box {
+    width: 44px; height: 44px;
+    background: var(--red);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    border-radius: 2px;
+  }
+
+  .why-item-title {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  .why-item-desc {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.55;
+  }
+
+  .why-right .why-item { border-color: rgba(255,255,255,0.08); }
+  .why-right .why-item-desc { color: rgba(255,255,255,0.5); }
+
+  .why-tagline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    line-height: 0.95;
+    margin-top: 48px;
+    letter-spacing: 0.5px;
+  }
+
+  .why-tagline em {
+    font-style: normal;
+    color: var(--red);
+    display: block;
+  }
+
+  /* BOOKING FORM */
+  .booking {
+    padding: 100px 60px;
+    border-bottom: 1.5px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .booking-info { padding-top: 10px; }
+
+  .booking-note {
+    margin-top: 36px;
+    padding: 24px;
+    border-left: 3px solid var(--red);
+    background: rgba(232,39,42,0.04);
+    font-size: 13px;
+    line-height: 1.65;
+    color: #444;
+  }
+
+  .booking-contacts {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .contact-row {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 14px;
+  }
+
+  .contact-row span:first-child {
+    font-size: 18px;
+  }
+
+  .form-card {
+    background: var(--dark);
+    padding: 48px;
+    border-radius: 2px;
+  }
+
+  .form-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: #fff;
+    margin-bottom: 32px;
+    letter-spacing: 0.5px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    padding: 14px 16px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    border-radius: 2px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--red);
+  }
+
+  .form-group input.error,
+  .form-group select.error,
+  .form-group textarea.error {
+    border-color: #ff6b6b;
+  }
+
+  .form-group select option { background: #222; }
+
+  .form-group textarea { resize: vertical; min-height: 110px; }
+
+  .field-error {
+    display: none;
+    color: #ff8080;
+    font-size: 11px;
+    margin-top: 5px;
+    font-weight: 500;
+  }
+
+  .field-error.show { display: block; }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.2); }
+
+  .btn-submit {
+    width: 100%;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 17px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 8px;
+  }
+
+  .btn-submit:hover { background: #c01f22; transform: translateY(-1px); }
+
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .form-success.show { display: block; }
+
+  .success-icon {
+    font-size: 56px;
+    margin-bottom: 16px;
+  }
+
+  .success-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .success-msg {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: #fff;
+    padding: 60px 60px 30px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+
+  .footer-brand span { color: var(--red); }
+
+  .footer-about {
+    font-size: 13px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .footer-col-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 20px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-links a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.6);
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: #fff; }
+
+  .footer-bottom {
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeUp 0.6s forwards;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up:nth-child(1) { animation-delay: 0.1s; }
+  .fade-up:nth-child(2) { animation-delay: 0.2s; }
+  .fade-up:nth-child(3) { animation-delay: 0.3s; }
+  .fade-up:nth-child(4) { animation-delay: 0.4s; }
+
+  @media (max-width: 1024px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 80px 24px 60px; }
+    .services { padding: 60px 24px; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .service-card:nth-child(2) { border-right: none; }
+    .service-card:nth-child(3) { border-right: 1.5px solid var(--border); border-top: 1.5px solid var(--border); }
+    .service-card:nth-child(4) { border-top: 1.5px solid var(--border); border-right: none; }
+    .why { grid-template-columns: 1fr; }
+    .why-left { padding: 60px 24px; border-right: none; border-bottom: 1.5px solid var(--border); }
+    .why-right { padding: 60px 24px; }
+    .booking { grid-template-columns: 1fr; padding: 60px 24px; gap: 40px; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    footer { padding: 48px 24px 24px; }
+    .section-header { flex-direction: column; align-items: flex-start; }
+    .section-count { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Fix<span>Right</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#booking">Book Repair</a></li>
+    <li><a href="#booking" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge fade-up">Appliance Repair Experts</div>
+    <h1 class="fade-up">We Fix <em>What Others</em> Can't</h1>
+    <p class="hero-desc fade-up">Same-day appliance repair across the US. Certified technicians, upfront pricing, and a 90-day guarantee on all work.</p>
+    <div class="hero-actions fade-up">
+      <a href="#booking" class="btn-primary">Book a Repair</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-phone">
+      Call Us Now
+      <a href="tel:+18005551234">(800) 555-1234</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-box"><span class="stat-num">14K+</span><span class="stat-label">Repairs Done</span></div>
+      <div class="stat-box"><span class="stat-num">98%</span><span class="stat-label">Satisfaction Rate</span></div>
+      <div class="stat-box"><span class="stat-num">50+</span><span class="stat-label">Appliance Brands</span></div>
+      <div class="stat-box"><span class="stat-num">90</span><span class="stat-label">Day Guarantee</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    Same-Day Service Available <span class="ticker-sep">✦</span>
+    All Major Brands Covered <span class="ticker-sep">✦</span>
+    90-Day Parts & Labor Warranty <span class="ticker-sep">✦</span>
+    Certified Technicians <span class="ticker-sep">✦</span>
+    Upfront Flat-Rate Pricing <span class="ticker-sep">✦</span>
+    Same-Day Service Available <span class="ticker-sep">✦</span>
+    All Major Brands Covered <span class="ticker-sep">✦</span>
+    90-Day Parts & Labor Warranty <span class="ticker-sep">✦</span>
+    Certified Technicians <span class="ticker-sep">✦</span>
+    Upfront Flat-Rate Pricing <span class="ticker-sep">✦</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <div>
+      <div class="section-label">What We Repair</div>
+      <h2 class="section-title">Our Services</h2>
+    </div>
+    <div class="section-count">04</div>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="service-num">01</div>
+      <span class="service-icon">🧊</span>
+      <div class="service-name">Refrigerator Repair</div>
+      <p class="service-desc">Not cooling? Ice maker broken? Weird noises? We diagnose and fix all refrigerator issues — including French door, side-by-side, and smart models.</p>
+      <div class="service-price">From $79</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">02</div>
+      <span class="service-icon">🫧</span>
+      <div class="service-name">Washer & Dryer</div>
+      <p class="service-desc">Leaking, spinning, draining, or heating issues on any brand. We carry most common parts on-board for first-visit fixes.</p>
+      <div class="service-price">From $69</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">03</div>
+      <span class="service-icon">🍽️</span>
+      <div class="service-name">Dishwasher Repair</div>
+      <p class="service-desc">Not draining, poor cleaning results, door latch problems — we fix all dishwasher brands including Bosch, Miele, KitchenAid, and Samsung.</p>
+      <div class="service-price">From $75</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">04</div>
+      <span class="service-icon">🔥</span>
+      <div class="service-name">Oven & Range Repair</div>
+      <p class="service-desc">Gas or electric — we handle burner ignition failures, temperature inconsistencies, broken door seals, and control board issues.</p>
+      <div class="service-price">From $85</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="why-left">
+    <div class="section-label">Why Choose Us</div>
+    <h2 class="section-title">Repair Done<br>the Right Way</h2>
+    <ul class="why-list">
+      <li class="why-item">
+        <div class="why-icon-box">⚡</div>
+        <div>
+          <div class="why-item-title">Same-Day Appointments</div>
+          <div class="why-item-desc">Book before noon — get a technician at your door the same day in most service areas.</div>
+        </div>
+      </li>
+      <li class="why-item">
+        <div class="why-icon-box">🛡️</div>
+        <div>
+          <div class="why-item-title">90-Day Warranty</div>
+          <div class="why-item-desc">All parts and labor are covered for 90 days. If it breaks again, we come back for free.</div>
+        </div>
+      </li>
+      <li class="why-item">
+        <div class="why-icon-box">💰</div>
+        <div>
+          <div class="why-item-title">No Surprise Charges</div>
+          <div class="why-item-desc">We quote before we start. The price we say is the price you pay — always.</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="why-right">
+    <div class="section-label" style="color: rgba(255,255,255,0.4);">Our Promise</div>
+    <div class="why-tagline">Fixed Fast.<br><em>Fixed Right.</em><br>Guaranteed.</div>
+    <ul class="why-list" style="margin-top: 36px;">
+      <li class="why-item" style="border-color: rgba(255,255,255,0.08);">
+        <div class="why-icon-box">🏆</div>
+        <div>
+          <div class="why-item-title" style="color: #fff;">Certified Technicians</div>
+          <div class="why-item-desc">Every tech is EPA certified, background-checked, and trained on 50+ appliance brands.</div>
+        </div>
+      </li>
+      <li class="why-item" style="border-color: rgba(255,255,255,0.08);">
+        <div class="why-icon-box">🔩</div>
+        <div>
+          <div class="why-item-title" style="color: #fff;">OEM Parts Only</div>
+          <div class="why-item-desc">We use only genuine manufacturer parts — no cheap knockoffs that fail within months.</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- BOOKING FORM -->
+<section class="booking" id="booking">
+  <div class="booking-info">
+    <div class="section-label">Schedule a Visit</div>
+    <h2 class="section-title">Book Your<br>Repair Today</h2>
+    <div class="booking-note">
+      ⏱ Most repairs are completed in a single visit. Our technician will call 30 minutes before arrival.
+    </div>
+    <div class="booking-contacts">
+      <div class="contact-row"><span>📞</span><span>(800) 555-1234 — available 7am–8pm</span></div>
+      <div class="contact-row"><span>✉️</span><span>service@fixright.com</span></div>
+      <div class="contact-row"><span>📍</span><span>Serving 48 states across the US</span></div>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <div id="formContent">
+      <div class="form-title">Request a Technician</div>
+      <form id="repairForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" name="fname" placeholder="John">
+            <div class="field-error" id="fname-error">Please enter your first name.</div>
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" name="lname" placeholder="Smith">
+            <div class="field-error" id="lname-error">Please enter your last name.</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000">
+          <div class="field-error" id="phone-error">Please enter a valid US phone number.</div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="john@example.com">
+          <div class="field-error" id="email-error">Please enter a valid email address.</div>
+        </div>
+        <div class="form-group">
+          <label for="appliance">Appliance Type</label>
+          <select id="appliance" name="appliance">
+            <option value="" disabled selected>Select appliance...</option>
+            <option value="fridge">Refrigerator</option>
+            <option value="washer">Washer</option>
+            <option value="dryer">Dryer</option>
+            <option value="dishwasher">Dishwasher</option>
+            <option value="oven">Oven / Range</option>
+            <option value="microwave">Microwave</option>
+            <option value="other">Other</option>
+          </select>
+          <div class="field-error" id="appliance-error">Please select an appliance type.</div>
+        </div>
+        <div class="form-group">
+          <label for="problem">Describe the Problem</label>
+          <textarea id="problem" name="problem" placeholder="E.g. My fridge stopped cooling overnight, it's making a clicking sound..."></textarea>
+          <div class="field-error" id="problem-error">Please describe the problem (at least 10 characters).</div>
+        </div>
+        <button type="submit" class="btn-submit">Book My Repair →</button>
+      </form>
+    </div>
+
+    <div class="form-success" id="formSuccess">
+      <div class="success-icon">✅</div>
+      <div class="success-title">You're Booked!</div>
+      <p class="success-msg">Thanks! We'll call you within 30 minutes to confirm your appointment time and give you an upfront quote.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Fix<span>Right</span></div>
+      <p class="footer-about">Trusted appliance repair service across the United States. Fast, reliable, and guaranteed. We've been fixing homes since 2008.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#services">Refrigerator Repair</a></li>
+        <li><a href="#services">Washer & Dryer</a></li>
+        <li><a href="#services">Dishwasher Repair</a></li>
+        <li><a href="#services">Oven & Range</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Service Areas</a></li>
+        <li><a href="#">Warranty Policy</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="tel:+18005551234">(800) 555-1234</a></li>
+        <li><a href="mailto:service@fixright.com">service@fixright.com</a></li>
+        <li><a href="#">Mon–Sat 7am–8pm</a></li>
+        <li><a href="#">Sun 9am–5pm</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 FixRight Appliance Repair. All rights reserved.</span>
+    <span>Privacy Policy · Terms of Service</span>
+  </div>
+</footer>
+
+<script>
+  // Phone formatting
+  document.getElementById('phone').addEventListener('input', function(e) {
+    let val = e.target.value.replace(/\D/g, '').substring(0, 10);
+    if (val.length >= 6) val = '(' + val.substring(0,3) + ') ' + val.substring(3,6) + '-' + val.substring(6);
+    else if (val.length >= 3) val = '(' + val.substring(0,3) + ') ' + val.substring(3);
+    e.target.value = val;
+  });
+
+  // Validation helpers
+  function setError(id, show) {
+    const input = document.getElementById(id);
+    const err = document.getElementById(id + '-error');
+    if (show) {
+      input.classList.add('error');
+      err.classList.add('show');
+    } else {
+      input.classList.remove('error');
+      err.classList.remove('show');
+    }
+  }
+
+  function validateForm() {
+    let valid = true;
+
+    const fname = document.getElementById('fname').value.trim();
+    if (!fname || fname.length < 2) { setError('fname', true); valid = false; } else setError('fname', false);
+
+    const lname = document.getElementById('lname').value.trim();
+    if (!lname || lname.length < 2) { setError('lname', true); valid = false; } else setError('lname', false);
+
+    const phone = document.getElementById('phone').value.replace(/\D/g, '');
+    if (phone.length !== 10) { setError('phone', true); valid = false; } else setError('phone', false);
+
+    const email = document.getElementById('email').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError('email', true); valid = false; } else setError('email', false);
+
+    const appliance = document.getElementById('appliance').value;
+    if (!appliance) { setError('appliance', true); valid = false; } else setError('appliance', false);
+
+    const problem = document.getElementById('problem').value.trim();
+    if (!problem || problem.length < 10) { setError('problem', true); valid = false; } else setError('problem', false);
+
+    return valid;
+  }
+
+  document.getElementById('repairForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (validateForm()) {
+      document.getElementById('formContent').style.display = 'none';
+      document.getElementById('formSuccess').classList.add('show');
+    }
+  });
+
+  // Clear errors on input
+  ['fname','lname','phone','email','appliance','problem'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => setError(id, false));
+  });
+</script>
+</body>
+</html>
